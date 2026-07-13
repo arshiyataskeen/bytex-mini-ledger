@@ -1,0 +1,248 @@
+:root {
+  --ink: #202632;
+  --sub: #6b7280;
+  --paper: #f4f5f7;
+  --card: #ffffff;
+  --rule: #e2e5ea;
+  --accent: #3457d5;
+  --income: #1a7f4b;
+  --expense: #c23a2e;
+  --warn-bg: #fff7ed;
+  --warn-border: #f0b866;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+}
+
+header .tagline {
+  margin: 0 0 28px;
+  color: var(--sub);
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.load-error {
+  color: var(--expense);
+  border-color: var(--expense);
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.income { color: var(--income); }
+.expense { color: var(--expense); }
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.txn-form h2 { margin-bottom: 16px; }
+
+.field-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.field-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--sub);
+  flex: 1;
+  min-width: 120px;
+}
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.link-button {
+  background: none;
+  color: var(--expense);
+  padding: 0;
+  font-weight: 400;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.form-error {
+  color: var(--expense);
+  font-size: 0.85rem;
+  margin: 0 0 12px;
+}
+
+.form-flag-notice {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  margin: 0 0 14px;
+}
+
+.empty-hint {
+  color: var(--sub);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.txn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.txn-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sub);
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 10px;
+}
+
+.txn-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.txn-table tr.flagged-row {
+  background: var(--warn-bg);
+}
+
+.category-pill {
+  background: #eef1f7;
+  color: var(--ink);
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+}
+
+.flag-badge {
+  background: var(--warn-border);
+  color: #5a3b0a;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.anomaly-banner {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+
+.anomaly-banner ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anomaly-banner li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.anomaly-desc {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.anomaly-reason {
+  font-size: 0.82rem;
+  color: var(--sub);
+}
+
+@media (max-width: 700px) {
+  .summary-cards { grid-template-columns: 1fr; }
+  .grid-two { grid-template-columns: 1fr; }
+}
